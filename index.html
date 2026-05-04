@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Task Manager | FUI</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Header Section -->
+    <header class="main-header">
+        <h1>📚 Student Task Manager</h1>
+        <p>Foundation University Islamabad — Web Technologies Lab</p>
+    </header>
+
+    <div class="container">
+        <!-- Add Task Form[cite: 1] -->
+        <section class="card">
+            <h2 class="card-title"><i class="fa-solid fa-plus"></i> Add New Task</h2>
+            <form id="taskForm" class="grid-form">
+                <div class="input-group">
+                    <label>Task Name</label>
+                    <input type="text" id="taskName" placeholder="e.g. Assignment 1" required>
+                </div>
+                <div class="input-group">
+                    <label>Subject</label>
+                    <select id="subject" required>
+                        <option value="">-- Select Subject --</option>
+                        <option value="Web Technologies">Web Technologies</option>
+                        <option value="Data Structures">Data Structures</option>
+                        <option value="Operating Systems">Operating Systems</option>
+                    </select>
+                </div>
+                <div class="input-group full-width">
+                    <label>Due Date</label>
+                    <input type="date" id="dueDate" required>
+                </div>
+                <button type="submit" class="btn-submit full-width">
+                    <i class="fa-solid fa-check"></i> Submit Task
+                </button>
+            </form>
+        </section>
+
+        <!-- Filter & Sort[cite: 1] -->
+        <section class="card">
+            <h2 class="card-title"><i class="fa-solid fa-magnifying-glass"></i> Filter & Sort Tasks</h2>
+            <div class="filter-controls">
+                <div class="input-group" style="flex: 2;">
+                    <label>Filter by Subject</label>
+                    <select id="filterSubject">
+                        <option value="all">All Subjects</option>
+                        <option value="Web Technologies">Web Technologies</option>
+                        <option value="Data Structures">Data Structures</option>
+                        <option value="Operating Systems">Operating Systems</option>
+                    </select>
+                </div>
+                <button id="sortBtn" class="btn-sort">
+                    <i class="fa-solid fa-calendar-days"></i> Sort by Due Date
+                </button>
+            </div>
+        </section>
+
+        <!-- Task List Table[cite: 1] -->
+        <section class="card">
+            <h2 class="card-title"><i class="fa-solid fa-clipboard-list"></i> Task List</h2>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Task Name</th>
+                            <th>Subject</th>
+                            <th>Due Date</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="taskTableBody">
+                        <!-- Dynamic Rows[cite: 1] -->
+                    </tbody>
+                </table>
+                <p id="noTasksMsg" class="empty-msg">No tasks added yet.</p>
+            </div>
+        </section>
+
+        <!-- API Section[cite: 1] -->
+        <section class="card">
+            <h2 class="card-title"><i class="fa-solid fa-globe"></i> API Data (Fake API)</h2>
+            <button id="fetchApiBtn" class="btn-api">Fetch Tasks from API</button>
+            <div id="apiStatus" style="margin-top: 10px; display: none;">
+                <span class="status-badge">✅ <span id="count">0</span> tasks fetched from API!</span>
+            </div>
+            <div id="apiGrid" class="api-grid"></div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
